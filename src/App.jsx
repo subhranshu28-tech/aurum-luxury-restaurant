@@ -120,9 +120,14 @@ function App() {
     if (!form.reportValidity()) return;
     const data = new FormData(form);
     const name = String(data.get("name") || "").trim();
+    const phone = String(data.get("phone") || "").trim();
     const date = String(data.get("date") || "");
     if (!name || date < today) {
       setReservationError(!name ? "Please enter your name." : "Choose a date that is today or later.");
+      return;
+    }
+    if (!/^[+0-9().\s-]{7,24}$/.test(phone)) {
+      setReservationError("Please enter a valid phone number.");
       return;
     }
     setReservationStatus(`Thank you, ${name.split(" ")[0]}. Your request is ready — our reservations team will be in touch to confirm. This is a demo request, not a confirmed booking.`);
@@ -272,7 +277,7 @@ function App() {
             <label>Email address<input name="email" type="email" autoComplete="email" placeholder="you@example.com" required /></label>
           </div>
           <div className="form-row">
-            <label>Phone number<input name="phone" type="tel" autoComplete="tel" placeholder="+1 (555) 000-0000" required pattern="[+0-9().\s-]{7,24}" title="Enter a valid phone number" /></label>
+            <label>Phone number<input name="phone" type="tel" autoComplete="tel" placeholder="+1 (555) 000-0000" required /></label>
             <label>Number of guests<span className="select-wrap"><select name="guests" defaultValue="2" required><option value="1">1 guest</option><option value="2">2 guests</option><option value="3">3 guests</option><option value="4">4 guests</option><option value="5">5 guests</option><option value="6">6 guests</option><option value="7+">7+ guests</option></select><ChevronDown size={15} /></span></label>
           </div>
           <div className="form-row">
