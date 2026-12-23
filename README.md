@@ -32,13 +32,9 @@ npm run dev
 
 Create a production build with `npm run build`; preview it with `npm run preview`.
 
-## Deployment
+## GitHub Pages deployment
 
-The project is configured for Vercel's Vite defaults:
-
-- Build command: `npm run build`
-- Output directory: `dist`
-- Install command: `npm install`
+The GitHub Actions workflow in `.github/workflows/deploy.yml` builds and deploys the site when changes are pushed to `main`. In the repository settings, set **Pages → Build and deployment → Source** to **GitHub Actions**. Vite uses the repository subpath when building in Actions.
 
 The reservation flow is a frontend demo and does not transmit or persist bookings. Replace it with a trusted booking backend before accepting real reservations. Photography is loaded from Unsplash URLs.
 
